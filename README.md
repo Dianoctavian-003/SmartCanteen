@@ -1,66 +1,152 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SmartKantin
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+SmartKantin adalah aplikasi pemesanan kantin berbasis Laravel. Pembeli dapat memilih tenant dan memesan dari meja, tenant mengelola menu serta pesanan, dan kasir memantau transaksi.
 
-## About Laravel
+## Teknologi dan kebutuhan
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.1 atau lebih baru dengan ekstensi `pdo_mysql`, `mbstring`, `openssl`, dan `fileinfo`.
+- MySQL 8 atau MariaDB.
+- Composer hanya diperlukan jika folder `vendor` belum tersedia.
+- Tampilan menggunakan CDN (Tailwind CSS, ikon, dan beberapa pustaka JavaScript), jadi browser perlu koneksi internet. NPM/Vite tidak diperlukan untuk menjalankan aplikasi ini.
+- Untuk Windows, Laragon atau XAMPP dapat digunakan untuk menjalankan MySQL.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Menjalankan di Windows
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Jalankan langkah berikut dari folder proyek.
 
-## Learning Laravel
+### 1. Nyalakan MySQL
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Di Laragon, klik **Start All** (atau nyalakan MySQL dari XAMPP). Pastikan MySQL aktif pada port `3306`.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Periksa file `.env` pada bagian database. Contoh konfigurasi Laragon/XAMPP standar:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=smartkantin
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Laravel Sponsors
+Sesuaikan `DB_USERNAME` dan `DB_PASSWORD` jika instalasi MySQL-mu menggunakan akun atau kata sandi berbeda.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Jika file `.env` belum ada, salin template lalu sesuaikan konfigurasi database:
 
-### Premium Partners
+```powershell
+Copy-Item .env.example .env
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+Jangan masukkan kata sandi lokal ke `.env.example` atau commit file `.env`.
 
-## Contributing
+### 2. Siapkan database (cukup sekali)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Database `smartkantin` harus sudah berisi tabel aplikasi. Jika database belum dibuat atau masih kosong, impor file `smartkantin.sql` melalui phpMyAdmin:
 
-## Code of Conduct
+1. Buka phpMyAdmin dari Laragon/XAMPP.
+2. Pilih **Import**, lalu pilih `smartkantin.sql` di folder proyek.
+3. Jalankan impor dan pastikan prosesnya berhasil.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Dump ini menyiapkan database dan data contoh. Jangan impor ulang ke database yang berisi data penting tanpa membuat backup terlebih dahulu.
 
-## Security Vulnerabilities
+Untuk memeriksa koneksi dan status tabel dari terminal:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```powershell
+php artisan migrate:status
+```
 
-## License
+Perintah ini hanya memeriksa status; tidak menjalankan atau menghapus migration.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 3. Siapkan aplikasi
+
+Folder `vendor` sudah disertakan pada salinan proyek ini. Jika folder tersebut tidak ada, jalankan:
+
+```powershell
+composer install
+```
+
+Pastikan `.env` tersedia dan `APP_KEY` sudah terisi. Jika `APP_KEY` kosong, buat dengan:
+
+```powershell
+php artisan key:generate
+```
+
+Jika baru mengubah konfigurasi `.env`, bersihkan cache konfigurasi:
+
+```powershell
+php artisan config:clear
+```
+
+### 4. Jalankan server Laravel
+
+```powershell
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+Buka **http://127.0.0.1:8000** di browser. Biarkan terminal server tetap terbuka selama aplikasi digunakan; tekan `Ctrl+C` untuk menghentikannya.
+
+Jalankan perintah tersebut dari folder proyek. Jangan menambahkan alamat folder proyek sebagai argumen `php artisan serve`. Jika port `8000` sedang dipakai, pilih port lain, misalnya `--port=8001`, lalu buka `http://127.0.0.1:8001`.
+
+## Jika halaman gagal dimuat
+
+Halaman yang menampilkan “Failed to load page”, error 500, atau error koneksi sering kali disebabkan MySQL berhenti atau konfigurasi database tidak cocok.
+
+1. Pastikan MySQL tetap aktif di Laragon/XAMPP. Laravel dan MySQL perlu sama-sama berjalan.
+2. Jalankan `php artisan migrate:status` dari folder proyek untuk menguji koneksi database.
+3. Jika muncul `SQLSTATE[HY000] [2002]` atau “connection refused”, MySQL belum berjalan, port tidak cocok, atau MySQL tidak dapat dijangkau. Nyalakan MySQL dan pastikan `DB_HOST`/`DB_PORT` di `.env` benar.
+4. Jika muncul `Access denied` / `SQLSTATE[HY000] [1045]`, periksa `DB_USERNAME` dan `DB_PASSWORD` di `.env`.
+5. Jika muncul “Unknown database”, buat/impor database `smartkantin` menggunakan langkah persiapan database di atas.
+6. Setelah mengubah `.env`, jalankan `php artisan config:clear`, lalu muat ulang halaman.
+7. Pastikan `php artisan serve` masih berjalan dan gunakan alamat/port yang ditampilkan di terminal.
+8. Untuk melihat detail error Laravel, jalankan:
+
+   ```powershell
+   Get-Content .\storage\logs\laravel.log -Tail 80
+   ```
+
+   Untuk halaman scan kamera, gunakan `localhost` atau HTTPS dan izinkan akses kamera di browser. Jika aset tampilan tidak muncul, periksa koneksi internet karena beberapa aset dimuat dari CDN.
+
+## Akun demo
+
+Akun berikut tersedia pada database contoh; kata sandi semua akun adalah `12345`.
+
+| Peran | Halaman masuk | Email |
+| --- | --- | --- |
+| Tenant Kantin Asri 2 | `/tenant-admin/login` | `asri@kantin.id` |
+| Tenant Tahu Telor | `/tenant-admin/login` | `tahu@kantin.id` |
+| Tenant Warung Banjar Bu AJI | `/tenant-admin/login` | `banjar@kantin.id` |
+| Tenant Kedai Bu Mumun | `/tenant-admin/login` | `mumun@kantin.id` |
+| Tenant Tabuah Rendang | `/tenant-admin/login` | `rendang@kantin.id` |
+| Kasir Pusat | `/kasir/login` | `kasir.pusat@kantin.id` |
+
+Pembeli tidak perlu masuk menggunakan akun.
+
+## Fitur frontend
+
+### Pembeli
+
+- Alur awal untuk scan QR meja atau memasukkan nomor meja secara manual.
+- Menelusuri tenant, melihat status buka/tutup, mencari tenant/menu, dan memfilter kategori makanan/minuman.
+- Melihat menu tenant, memilih jumlah, menambahkan catatan pesanan, serta mengelola keranjang.
+- Melihat subtotal dan biaya layanan, melanjutkan ke halaman QRIS, lalu melihat konfirmasi/detail pesanan.
+- Scan kamera membutuhkan izin kamera browser dan berjalan pada `localhost` atau HTTPS.
+
+### Admin tenant
+
+- Dashboard ringkasan pesanan, menu aktif, pemasukan, dan status toko; status buka/tutup dapat diubah.
+- Melihat daftar serta detail pesanan, lalu menerima/menolak pesanan atau memperbarui status hingga selesai.
+- Mencari menu, menambahkan menu beserta foto, serta mengatur ketersediaannya.
+
+### Kasir
+
+- Dashboard ringkasan pemasukan dan transaksi.
+- Mencari transaksi hari ini, melihat detail transaksi, dan membuka laporan pemasukan per tenant.
+- Laporan memisahkan pemasukan berdasarkan metode QRIS dan tunai.
+
+Antarmuka dirancang responsif untuk ponsel dan desktop. Alur QRIS pada proyek ini adalah simulasi: tombol konfirmasi membuat pesanan ditandai lunas, dan belum terhubung ke payment gateway untuk memverifikasi pembayaran sungguhan.
+
+## Catatan data
+
+- `smartkantin.sql` berisi dump database untuk menyiapkan data contoh.
+- `php artisan migrate:fresh --seed` menghapus tabel/data yang ada, lalu membuat ulang tabel dan mengisi data contoh. Gunakan hanya jika memang ingin mereset database lokal yang tidak berisi data penting.
+- Jika foto yang diunggah tenant tidak dapat diakses, jalankan `php artisan storage:link` satu kali.
