@@ -1,0 +1,41 @@
+==================================================
+SMARTKANTIN - PETUNJUK MENJALANKAN DI LOKAL (MySQL)
+==================================================
+
+KEBUTUHAN
+- PHP 8.2 (ekstensi: pdo_mysql, mbstring, openssl, fileinfo).
+- MySQL/MariaDB. Cara mudah: pasang Laragon atau XAMPP (sudah membawa PHP + MySQL + phpMyAdmin).
+- Tidak perlu Composer (folder vendor sudah disertakan).
+- Tidak perlu Node/NPM (tampilan via CDN).
+
+LANGKAH
+1. Pastikan MySQL sudah berjalan (lewat Laragon/XAMPP).
+2. Import database:
+   - Cara phpMyAdmin: buka phpMyAdmin -> menu Import -> pilih file "smartkantin.sql"
+     (ada di folder ini) -> Go. File ini otomatis membuat database bernama "smartkantin".
+   - Atau lewat terminal:  mysql -u root < smartkantin.sql
+3. Cek file ".env" (ada di folder ini). Default sudah:
+       DB_DATABASE=smartkantin
+       DB_USERNAME=root
+       DB_PASSWORD=
+   Jika MySQL Anda memakai password root, isi DB_PASSWORD sesuai password Anda.
+4. Jalankan aplikasi:
+       php artisan serve
+5. Buka browser:
+       http://127.0.0.1:8000
+
+CATATAN
+- Jika ingin reset data ke kondisi awal, bisa jalankan:  php artisan migrate:fresh --seed
+- Jika tenant mengunggah foto menu dan tidak muncul, jalankan sekali:  php artisan storage:link
+- Kamera scan QR hanya jalan di localhost atau HTTPS (sudah terpenuhi via 127.0.0.1).
+
+AKUN LOGIN (semua password: 12345)
+- Tenant, halaman /tenant-admin/login :
+    Kantin Asri 2          : asri@kantin.id
+    Tahu Telor             : tahu@kantin.id
+    Warung Banjar Bu AJI   : banjar@kantin.id
+    Kedai Bu Mumun         : mumun@kantin.id
+    Tabuah Rendang         : rendang@kantin.id
+- Kasir, halaman /kasir/login :
+    Kasir Pusat            : kasir.pusat@kantin.id
+- Pembeli tidak perlu login (buka halaman utama lalu memesan).
